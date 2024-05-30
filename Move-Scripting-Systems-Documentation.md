@@ -2449,7 +2449,7 @@ if conditional operators:
 #define IF_EQUAL    0 // var == value
 #define IF_NOTEQUAL 1 // var != value
 #define IF_GREATER  2 // var > value
-#define IF_LESSTHAN 3 // var < value
+#define IF_LESSTHAN 3 // var <= value
 #define IF_MASK     4 // var & value
 #define IF_NOTMASK  5 // !(var & value)
 #define IF_AND      6 // (var & value) == value
