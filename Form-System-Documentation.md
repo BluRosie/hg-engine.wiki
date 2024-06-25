@@ -66,7 +66,7 @@ Adding new forms is then exactly just like adding new species, just adding the n
     Metagross
     Latias
     Latios
-    Rayquaza (evolves via using Dragon's Ascent)
+    Rayquaza (can mega evolve when it knows Dragon Ascent)
     Lopunny
     Garchomp
     Lucario
@@ -450,6 +450,90 @@ Adding new forms is then exactly just like adding new species, just adding the n
     Meowstic
     Indeedee
     Basculegion
+    Oinkologne
+</details>
+<details> <!-- paldean forms -->
+<summary>- Paldean Forms</summary>
+<br>
+
+<summary>    Maushold</summary>
+
+        Base is Family of 4
+        Family of 3
+</details>
+<summary>    Squawkabilly</summary>
+
+        Green is form 0
+        Blue
+        Yellow
+        White
+</details>
+<summary>    Palafin</summary>
+
+        Zero is form 0
+        Hero
+</details>
+<summary>    Tatsugiri</summary>
+
+        Curly is form 0
+        Droopy
+        Stretchy
+</details>
+<summary>    Dudunsparce</summary>
+
+        Four Segment is form 0
+        Three Segment
+</details>
+<summary>    Gimmighoul</summary>
+
+        Base is form 0
+        Roaming
+</details>
+<summary>    Wooper</summary>
+
+        Base is form 0
+        Paldean
+</details>
+<summary>    Tauros</summary>
+
+        Base is form 0
+        Combat
+        Blaze
+        Aqua
+</details>
+<summary>    Revavroom</summary>
+
+        Base is form 0
+        Segin
+        Schedar
+        Navi
+        Ruchbah
+        Caph
+</details>
+<summary>    Poltchageist/Sinistcha</summary>
+
+        Base is form 0
+        Antique
+</details>
+<summary>    Ogerpon</summary>
+
+        Base is form 0
+        Wellspring Mask
+        Hearthflame Mask
+        Cornerstone Mask
+</details>
+<summary>    Terapagos</summary>
+
+        Base is form 0
+        Terastal
+        Stellar
+</details>
+<summary>    Ursaluna</summary>
+
+        Base is form 0
+        Bloodmoon
+</details>
+
 </details>
 
 ## Additional Form-Changing Methods
@@ -560,6 +644,9 @@ Wild Vivillon will default to Meadow form until the player sets their location i
 ### Aegislash Blade
 Aegislash with Stance Change will transform into Blade Form when attacking in battle, and Shield Form when using King's Shield in battle.  It also reverts when switching and on battle end.
 
+### Pumpkaboo/Gourgeist
+Pumpkaboo and Gourgeist automatically randomly choose between their forms in wild battles.
+
 ### Xerneas Active
 In battle, Xerneas turns into Active Forme.  It reverts at the end of the battle.
 
@@ -567,7 +654,10 @@ In battle, Xerneas turns into Active Forme.  It reverts at the end of the battle
 
 ### Hoopa Unbound - TODO
 
-### Rockruff Behavior - TODO
+### Rockruff Behavior
+A Rockruff that evolves at Night will evolve into Lycanroc's Midnight form.  When evolving during the day, the Daytime form will be the target.
+
+A Rockruff with form 1 is an Own Tempo Rockruff.  This can only evolve into Lycanroc's Dusk Form when it levels up during Dusk, which is the hour of 5PM.
 
 ### Minior Meteor/Core and Color - TODO
 
@@ -575,13 +665,20 @@ In battle, Xerneas turns into Active Forme.  It reverts at the end of the battle
 
 ### Cramorant Gulping/Gorging - TODO
 
-### Toxtricity Low Key - TODO
+### Toxtricity Low Key
+A Toxel with any of the Amped natures will evolve into a Low Key Toxtricity.  The other natures will evolve into an Low Key Toxtricity.
 
-### Sinistea/Polteageist Antique - TODO
+The Low Key natures are as follows: Adamant, Brave, Docile, Hardy, Hasty, Impish, Jolly, Lax, Naive, Naughty, Quirky, Rash, and Sassy.
+
+### Sinistea/Polteageist/Poltchageist/Sinistcha Antique
+Sinistea, Polteageist, Poltchageist, and Sinistcha all have a 5% chance of generating as their authentic form.  There is no visible difference.
 
 ### Alcremie - TODO
 
-### Eiscue Noice Face - TODO
+### Eiscue Noice Face
+When damaged in battle by a physical move, the Ice Face ability activates and the Eiscue is transformed into its Noice Face form.  This prevents the damage from being applied.
+
+If Hail then starts after the Ice Face has been broken through, the Ice Face will regenerate.
 
 ### Morpeko Hangry - TODO
 
@@ -592,3 +689,12 @@ In battle, Xerneas turns into Active Forme.  It reverts at the end of the battle
 ### Zarude Dada - TODO
 
 ### Calyrex Behavior - TODO
+
+### Dunsparce/Dudunsparce
+A wild Dunsparce or Dudunsparce has a 1% chance of being a three-segment form Dudunsparce instead of the normal four-segment.
+
+### Tandemaus/Maushold
+A wild Tandemaus or Maushold has a 1% chance of being a family of three Maushold instead of the normal family of four.
+
+### Tatsugiri
+A wild Tatsugiri will randomly be any of its Curly, Droopy, or Stretchy forms.
