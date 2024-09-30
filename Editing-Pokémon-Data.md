@@ -633,15 +633,23 @@ Starting in generation 5, Pokémon have base experience yields of over 255.  Thi
 
 ### ``data/graphics/overworlds``
 
-The name format for this is a 4-letter number containing the entry id as it appears in narc a081.  This should correspond with the middle u16 from the overworld table (see Overworld System Documentation).
+This file contains every overworld that exists in the game in order to build the entire NARC.  This allows the end user to edit all of the overworlds in the game currently, even allowing for [adding new ones](https://github.com/ds-pokemon-hacking/ds-pokemon-hacking.github.io/blob/main/docs/generation-iv/guides/hgss-new_overworlds/hgss-new_overworlds.md).
 
-The image handler from this is very versatile and indexes the image on its own.  However, a limit of 16 colors (including the background) must be observed--the tool will error out otherwise.
+[`data/SpeciesToOWGfx.c`](https://github.com/BluRosie/hg-engine/blob/main/data/SpeciesToOWGfx.c) contains a table that maps each species to the base overworld number of that species.  This is further discussed in [[Overworld System Documentation|Overworld System Documentation]].
+
+[`src/field/overworld_table.c`](https://github.com/BluRosie/hg-engine/blob/main/src/field/overworld_table.c) contains the mapping between the "tag" of a Pokémon and the actual file index in `a/0/8/1`.  This is further discussed in [[Overworld System Documentation|Overworld System Documentation]].
+
+Each mon gets its own overworld, each consisting of a few separate files.  `0297` is the index for Bulbasaur:
+- 0297.png: the actual sprite for the overworld, indexed to 4bpp (16 colors).
+- 0297.json: the metadata for the sprite.  This should be relatively the same between all Pokémon that are small/big separately.
+- 0297-tsure_poke0.pal: the normal palette, JASC-PAL format.
+- 0297-tsure_poke1.pal: the shiny palette, JASC-PAL format.
 
 ### ``data/graphics/sprites``
 
 Each species and form gets a folder with its name.  Inside of this folder, there are 2 more folders, male and female.  Finally, each of these folders has a ``front.png`` and a ``back.png`` with a ``.key`` file for each.  The shiny palette is derived entirely from the male back sprite in the instance it exist, otherwise the female back sprite is used, while the normal palette is derived from the male front sprite (the female front sprite if the male front sprite doesn't exist).
 
-Be careful in creating shiny backsprite palettes to ensure that all colors are handled properly.  Genderless Pokémon only have male sprites.  Solely male or female Pokémon only have the sprites that correspond with their gender.
+Be careful in creating shiny backsprite palettes to ensure that all colors are replaced 1:1 with their shiny counterparts--this is the only way that everything displays properly.  Genderless Pokémon only have male sprites.  Solely male or female Pokémon only have the sprites that correspond with their gender.
 
 Additionally, in each folder, there is an "icon.png".  This is the Pokémon's icon.  It must be indexed to one of the existing icon palettes, which can be downloaded as attachments here:
 
@@ -653,7 +661,7 @@ This then corresponds to its entry in `armips/data/iconpalettetable.s`.
 
 ``nitrogfx`` is used for these.  All the sprites except the icons that are currently in the repository have their 0-index color set to be transparent, but this is not necessary at all.
 
-The top left 2 pixels in the first row also can not be any sprite data--they must be transparent.  This is due to how the encryption key is stored in the file, and it being messed up when other data is present there.  The ``.key`` files contain this encryption key, and is just a 4-byte file containing the key.  This can safely be copied from any other sprite and function just fine.
+The top left 4 pixels in the first row also can not be any sprite data--they must be transparent (the first color in the palette).  This is due to how the encryption key is stored in the file, and it being messed up when other data is present there.  The ``.key`` files contain this encryption key, and is just a 4-byte file containing the key.  This can safely be copied from any other sprite and function just fine.
 
 ## Needs Further Research
 
