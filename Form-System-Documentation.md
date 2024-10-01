@@ -456,11 +456,13 @@ Adding new forms is then exactly just like adding new species, just adding the n
 <summary>- Paldean Forms</summary>
 <br>
 
+<details>
 <summary>    Maushold</summary>
 
         Base is Family of 4
         Family of 3
 </details>
+<details>
 <summary>    Squawkabilly</summary>
 
         Green is form 0
@@ -468,32 +470,38 @@ Adding new forms is then exactly just like adding new species, just adding the n
         Yellow
         White
 </details>
+<details>
 <summary>    Palafin</summary>
 
         Zero is form 0
         Hero
 </details>
+<details>
 <summary>    Tatsugiri</summary>
 
         Curly is form 0
         Droopy
         Stretchy
 </details>
+<details>
 <summary>    Dudunsparce</summary>
 
         Four Segment is form 0
         Three Segment
 </details>
+<details>
 <summary>    Gimmighoul</summary>
 
         Base is form 0
         Roaming
 </details>
+<details>
 <summary>    Wooper</summary>
 
         Base is form 0
         Paldean
 </details>
+<details>
 <summary>    Tauros</summary>
 
         Base is form 0
@@ -501,6 +509,7 @@ Adding new forms is then exactly just like adding new species, just adding the n
         Blaze
         Aqua
 </details>
+<details>
 <summary>    Revavroom</summary>
 
         Base is form 0
@@ -510,11 +519,13 @@ Adding new forms is then exactly just like adding new species, just adding the n
         Ruchbah
         Caph
 </details>
+<details>
 <summary>    Poltchageist/Sinistcha</summary>
 
         Base is form 0
         Antique
 </details>
+<details>
 <summary>    Ogerpon</summary>
 
         Base is form 0
@@ -522,12 +533,14 @@ Adding new forms is then exactly just like adding new species, just adding the n
         Hearthflame Mask
         Cornerstone Mask
 </details>
+<details>
 <summary>    Terapagos</summary>
 
         Base is form 0
         Terastal
         Stellar
 </details>
+<details>
 <summary>    Ursaluna</summary>
 
         Base is form 0
@@ -666,7 +679,7 @@ A Rockruff with form 1 is an Own Tempo Rockruff.  This can only evolve into Lyca
 ### Cramorant Gulping/Gorging - TODO
 
 ### Toxtricity Low Key
-A Toxel with any of the Amped natures will evolve into a Low Key Toxtricity.  The other natures will evolve into an Low Key Toxtricity.
+A Toxel with any of the Low Key natures will evolve into a Low Key Toxtricity.  The other natures will evolve into an Amped Toxtricity.
 
 The Low Key natures are as follows: Adamant, Brave, Docile, Hardy, Hasty, Impish, Jolly, Lax, Naive, Naughty, Quirky, Rash, and Sassy.
 
