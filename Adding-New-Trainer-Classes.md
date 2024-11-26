@@ -83,10 +83,108 @@ The output image in question:
 Note that the NCER JSON must end with `_cell.json` after the number, while the NANR JSON must end with `_anim.json` after the number.  This will allow the build system to detect everything properly and output the files in order.
 
 ### `src/music_tables.c`
+This file has a few tables that control music for both trainer classes and specific wild Pokémon species.
 
+This introduces the concept of the Animation-Music Combination (AMC), which controls the animation that plays leading into a battle and the music that plays during the battle itself.
+
+We are looking to play the music from the Spiky-eared Pichu event during our battle without an introductory animation.  Not sure how to edit the animations as of yet, so we will keep it at no animation.
+
+When the trainer sees us and walks up to us, we would like the Weather Trio battle music to play.
+
+Here are the steps to recreate this behavior:
+
+AMC's are indexed by constants at the end of `include/constants/sndseq.h`.  Adding a new one there will let us keep track of things easily, here `ANIM_MUSIC_COMBO_TEST`.
+
+We then add our new entry to the `MainMusicComboTable`:
+```c
+u16 MainMusicComboTable[][2] =
+{
+...
+    [ANIM_MUSIC_COMBO_KIMONO_GIRL] = {0x2D, SEQ_GS_VS_TRAINER},
+    [ANIM_MUSIC_COMBO_RED] = {0x2E, SEQ_GS_VS_CHAMP},
+    // (***END OF VANILLA ENTRIES***)
+    [ANIM_MUSIC_COMBO_TEST] = {0xFFFF, SEQ_GS_E_G_PICHU},
+};
+```
+
+Then we increase the amount of elements that the game expects for `MainMusicComboTable` in `bytereplacement` from `2D` to `2E`:
+```
+# MainMusicComboTable combo range
+arm9 080517AA 2E
+arm9 080517D4 2E
+```
+
+In order to get the trainer class to play a specific music during battles, we need to add an entry to `TrainerClassToMusicCombo`:
+
+```c
+u8 TrainerClassToMusicCombo[][2] =
+{
+...
+    {TRAINERCLASS_KIMONO_GIRL, ANIM_MUSIC_COMBO_KIMONO_GIRL*4},
+    {TRAINERCLASS_PKMN_TRAINER_RED, ANIM_MUSIC_COMBO_RED*4},
+    // (***END OF VANILLA ENTRIES***)
+    {TRAINERCLASS_NEW_CLASS_TEST, ANIM_MUSIC_COMBO_TEST*4},
+};
+```
+
+Then we increase the amount of elements that the game expects for `TrainerClassToMusicCombo` in `bytereplacement` from `20` to `21`:
+```
+# TrainerClassToMusicCombo table range
+arm9 08051886 21
+```
+Now the battle music with be the Spiky-eared Pichu event music.
+
+In order to play the Weather Trio vs. music when the trainer sees the player, we then need to add an entry to `sTrainerEncounterMusicParam`:
+```c
+struct TrainerMusic sTrainerEncounterMusicParam[] = // cues which music sequence occurs upon eyes meeting
+{
+...
+    {.class = TRAINERCLASS_EXECUTIVE_ARCHER, .music1 = SEQ_GS_EYE_ROCKET, .music2 = SEQ_GS_EYE_ROCKET},
+    {.class = TRAINERCLASS_EXECUTIVE_PROTON, .music1 = SEQ_GS_EYE_ROCKET, .music2 = SEQ_GS_EYE_ROCKET},
+    {.class = TRAINERCLASS_EXECUTIVE_PETREL, .music1 = SEQ_GS_EYE_ROCKET, .music2 = SEQ_GS_EYE_ROCKET},
+    {.class = TRAINERCLASS_NEW_CLASS_TEST, .music1 = SEQ_GS_VS_KODAI, .music2 = SEQ_GS_VS_KODAI}, // new entry
+};
+```
+
+Then we increase the amount of elements that the game expects for `sTrainerEncounterMusicParam` in `bytereplacement` from `2C` to `2D`:
+```
+# sTrainerEncounterMusicParam table range
+arm9 080550D4 2D
+```
+
+This should then allow the Vs. Weather Trio music to play when the trainer sees the player.
 
 ### `src/pokemon.c`
+This file contains a table called `sTrainerGenders` that maps each trainer class to the gender that it represents.  You only have to add the entry for the new class in order for this to repoint properly because the function is also replaced:
+```c
+const u8 sTrainerGenders[] = {
+...
+    [TRAINERCLASS_ROCKET_BOSS] = TRAINER_MALE,
+    [TRAINERCLASS_PKMN_TRAINER_LUCAS_DP] = TRAINER_MALE,
+    [TRAINERCLASS_PKMN_TRAINER_DAWN_DP] = TRAINER_FEMALE,
+    [TRAINERCLASS_PKMN_TRAINER_LUCAS_PT] = TRAINER_MALE,
+    [TRAINERCLASS_NEW_CLASS_TEST] = TRAINER_MALE, // new entry
+};
+```
 
 
 ### `src/trainermoney.c`
+This file contains a table called `PrizeMoney` that maps each trainer class to a multiplier for the money that the player gains when beating the trainer.  You can add your entry to the table:
+```c
+struct TrainerMoney PrizeMoney[] = // 0x34C04 in Overlay 12; 2 bytes for trainer class ID, 2 bytes for modifier; 516 bytes in total in vanilla
+{
+...
+    { .class = TRAINERCLASS_PKMN_TRAINER_DAWN_PT, .multiplier = 0 },
+    { .class = TRAINERCLASS_BIRD_KEEPER, .multiplier = 8 },
+    { .class = TRAINERCLASS_NEW_CLASS_TEST, .multiplier = 50 },
+};
+```
+
+Then we increase the amount of elements that the game expects for `PrizeMoney` in `bytereplacement` from `81` to `82`:
+```
+# PrizeMoney table range
+0012 0223FBD0 82
+0012 0223FBD4 82
+0012 0223FBDC 82
+```
 
