@@ -27,7 +27,7 @@ Furthermore, there is a table in the vanilla game that maps each species to its 
 
 0x1AC is then added to the follower ID to get the tag.  This is then used to retrieve the overworld gfx (the ``gfx`` from ``gOWTagToFileNum``) and how the game should handle it (the ``callback_params`` from ``gOWTagToFileNum``).
 
-Because of the npc Pokémon tags that are present, the solution to this is to split the species down a line whether they are before the npc Pokémon or after.  Because of all of the form offsets, this split now occurs at Lickilicky, and can be seen in the table:
+Because of the npc Pokémon tags that are present, the solution to this is to split the species down a line whether they are before the npc Pokémon or after.  Because of all of the form offsets, this split now occurs at Lickilicky (and may be different as we introduce new forms and move things around), and can be seen in the table:
 
 ```c
     { .tag =  991, .gfx =  806, .callback_params = OVERWORLD_SIZE_SMALL}, // SPECIES_WEAVILE
@@ -183,3 +183,7 @@ overworlddata  441, OVERWORLD_CAN_ENTER,  OVERWORLD_BOUNCE_MED // snowy
 ```
 
 All of these come together to form a cohesive albeit complicated system for overworlds that hg-engine uses fully.
+
+### Footnote:  Adding Brand New Overworlds
+
+Recently, hg-engine has added the dumping of all of the overworlds in the game and compiles the files in the ROM from images and JSON files for metadata.  There is a [tutorial up on the DS Pokémon Hacking Wiki](https://ds-pokemon-hacking.github.io/docs/generation-iv/guides/hgss-new_overworlds/) that covers all of the steps for this.

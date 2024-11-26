@@ -59,6 +59,7 @@ A rough list of what all comes in this repository and the status:
   - [[Item System Documentation|Item System Documentation]]
   - [[Move Data Structure|Move Data Structure Documentation]]
   - [[Overworld System Documentation|Overworld System Documentation]]
+  - [[Adding New Trainer Classes|Adding New Trainer Classes]]
 
 
 ### FAQ

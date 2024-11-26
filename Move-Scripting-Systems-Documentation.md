@@ -1,6 +1,10 @@
 # Move Scripting Systems Documentation
 Moves in Heart Gold have 2 of their own bytecode scripting languages that correspond with certain pieces of code that would have to be repeated constantly across moves.  This is similar in function to the various scripting systems from Gen 3 as well.
 
+### DISCLAIMER
+This article in this Wiki is outdated with the repository per refactors that overhauled the scripting language to match that of [pokeplatinum](https://github.com/pret/pokeplatinum).
+While the syntax is similar, every single field has been updated properly with labels where possible to discern.  This tutorial will eventually be updated with the proper nomenclature and labeling.
+
 Like Gen 3, there are move battle scripts and move animation scripts.  Also like Gen 3, the battle scripting language is also used for various other things--handling ability stat raises, handling leftovers' HP increase, setting the weather from the overworld, etc.  Most of these are in combination with assembly code that is spread throughout the battle system--the code checks for the Drizzle ability, then queues up a battle script that sets rain.  The code checks for the Frisk ability, then queues up a battle script that handles the message being displayed.  The code checks for Mold Breaker on switch in, then queues a battle script to actually display the message that the Pokémon is breaking the mold.
 
 Within these battle scripts, there are 3 separate narc files that each are different in function, in order they will be covered:

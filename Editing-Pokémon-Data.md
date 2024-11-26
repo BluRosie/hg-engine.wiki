@@ -41,7 +41,9 @@ The graphics currently supported are:
 - ``data/graphics/overworlds``
 - ``data/graphics/sprites``
 
-For sprite manipulation, I personally recommend aseprite.  This tool does not, however, always report the indexed status accurately between 4bpp and 8bpp.  For this purpose, irfanview has always worked well for me personally.
+For sprite manipulation, I personally recommend Aseprite.  This tool does not support saving PNG's in the 4bpp format, instead defaulting to 8bpp.  Where possible, hg-engine looks to accommodate 4bpp regardless.
+
+In case you need to still use 4bpp images or just for troubleshooting, [Irfanview](https://www.irfanview.com/) has always worked well and reports the palette in the order it is in the file, a requirement that is surprisingly missed frequently.
 
 ### ``pokedex/sortlists/*.s``
 
