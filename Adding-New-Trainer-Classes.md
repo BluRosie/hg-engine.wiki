@@ -5,7 +5,7 @@ In this sense, adding new characters to battle was an inconvenience.  You would 
 
 hg-engine now has exposed everything needed to add brand new trainer classes so that you do not need to compromise with the vanilla engine and you can put in an additional 120 or so trainer classes, allowing for as many individual trainer sprites.
 
-There is a very handy commit that handles all of this as a sort of tutorial to follow.  While not part of the main repository for obvious reasons, [it can be accessed here](https://github.com/BluRosie/hg-engine/commit/70c6ea4f8019ed8cbfe3e1fca7c10d88b1a91249).
+There is a very handy commit that handles all of this as a sort of tutorial to follow.  While not part of the main repository for obvious reasons, [it can be accessed here](https://github.com/BluRosie/hg-engine/commit/3e2263fc84627ca583334c7fa1f8dbf84112f60c).
 
 Trainer sprites can be animated with a few frames, but that will not be covered here for the time being.
 
