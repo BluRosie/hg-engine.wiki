@@ -10,27 +10,25 @@ There is a very handy commit that handles all of this as a sort of tutorial to f
 Trainer sprites can be animated with a few frames, but that will not be covered here for the time being.
 
 In alphabetical order, the relevant files are...
-- [`armips/data/trainers/trainers.s`](https://github.com/BluRosie/hg-engine/blob/70c6ea4f8019ed8cbfe3e1fca7c10d88b1a91249/armips/data/trainers/trainers.s) - just trainer data, nothing needs to be done except you can add your trainer class constant here
-- [`armips/include/constants.s`](https://github.com/BluRosie/hg-engine/blob/70c6ea4f8019ed8cbfe3e1fca7c10d88b1a91249/armips/include/constants.s) - add `TRAINERCLASS_*` constant define here
-- [`bytereplacement`](https://github.com/BluRosie/hg-engine/blob/70c6ea4f8019ed8cbfe3e1fca7c10d88b1a91249/bytereplacement) - adjust bytes written to allow for more table entries in the music tables
-- [`data/graphics/trainer_gfx`](https://github.com/BluRosie/hg-engine/tree/70c6ea4f8019ed8cbfe3e1fca7c10d88b1a91249/data/graphics/trainer_gfx)
-- [`data/text/730.txt`](https://github.com/BluRosie/hg-engine/blob/70c6ea4f8019ed8cbfe3e1fca7c10d88b1a91249/data/text/730.txt) - trainer class names
-- [`data/text/731.txt`](https://github.com/BluRosie/hg-engine/blob/70c6ea4f8019ed8cbfe3e1fca7c10d88b1a91249/data/text/731.txt) - trainer class names with their articles
-- [`include/constants/sndseq.h`](https://github.com/BluRosie/hg-engine/blob/70c6ea4f8019ed8cbfe3e1fca7c10d88b1a91249/include/constants/sndseq.h) - `ANIM_MUSIC_COMBO_*` constant defines
-- [`include/constants/trainerclass.h`](https://github.com/BluRosie/hg-engine/blob/70c6ea4f8019ed8cbfe3e1fca7c10d88b1a91249/include/constants/trainerclass.h) - `TRAINERCLASS_*` constant define here
-- [`src/music_tables.c`](https://github.com/BluRosie/hg-engine/blob/70c6ea4f8019ed8cbfe3e1fca7c10d88b1a91249/src/music_tables.c) - special animations/music for either certain wild Pokémon or trainer classes that the player faces
-- [`src/pokemon.c`](https://github.com/BluRosie/hg-engine/blob/70c6ea4f8019ed8cbfe3e1fca7c10d88b1a91249/src/pokemon.c) - the gender assigned to each trainer class is covered in this file
-- [`src/trainermoney.c`](https://github.com/BluRosie/hg-engine/blob/70c6ea4f8019ed8cbfe3e1fca7c10d88b1a91249/src/trainermoney.c) - trainer base prize money table
+- `armips/data/trainers/trainers.s` - [link to file](https://github.com/BluRosie/hg-engine/blob/3e2263fc84627ca583334c7fa1f8dbf84112f60c/armips/data/trainers/trainers.s) - just trainer data, nothing needs to be done except you can add your trainer class constant here
+- `armips/include/constants.s` - [link to file](https://github.com/BluRosie/hg-engine/blob/3e2263fc84627ca583334c7fa1f8dbf84112f60c/armips/include/constants.s) - add `TRAINERCLASS_*` constant define here
+- [`bytereplacement`](#bytereplacement) - [link to file](https://github.com/BluRosie/hg-engine/blob/3e2263fc84627ca583334c7fa1f8dbf84112f60c/bytereplacement) - adjust bytes written to allow for more table entries in the music tables
+- [`data/graphics/trainer_gfx`](#datagraphicstrainer_gfx) - [link to file](https://github.com/BluRosie/hg-engine/tree/3e2263fc84627ca583334c7fa1f8dbf84112f60c/data/graphics/trainer_gfx)
+- `data/text/730.txt` - [link to file](https://github.com/BluRosie/hg-engine/blob/3e2263fc84627ca583334c7fa1f8dbf84112f60c/data/text/730.txt) - trainer class names
+- `data/text/731.txt` - [link to file](https://github.com/BluRosie/hg-engine/blob/3e2263fc84627ca583334c7fa1f8dbf84112f60c/data/text/731.txt) - trainer class names with their articles
+- `include/constants/sndseq.h` - [link to file](https://github.com/BluRosie/hg-engine/blob/3e2263fc84627ca583334c7fa1f8dbf84112f60c/include/constants/sndseq.h) - `ANIM_MUSIC_COMBO_*` constant defines
+- `include/constants/trainerclass.h` - [link to file](https://github.com/BluRosie/hg-engine/blob/3e2263fc84627ca583334c7fa1f8dbf84112f60c/include/constants/trainerclass.h) - `TRAINERCLASS_*` constant define here
+- [`src/music_tables.c`](#srcmusic_tablesc) - [link to file](https://github.com/BluRosie/hg-engine/blob/3e2263fc84627ca583334c7fa1f8dbf84112f60c/src/music_tables.c) - special animations/music for either certain wild Pokémon or trainer classes that the player faces
+- [`src/pokemon.c`](#srcpokemonc) - [link to file](https://github.com/BluRosie/hg-engine/blob/3e2263fc84627ca583334c7fa1f8dbf84112f60c/src/pokemon.c) - the gender assigned to each trainer class is covered in this file
+- [`src/trainermoney.c`](#srctrainermoneyc) - [link to file](https://github.com/BluRosie/hg-engine/blob/3e2263fc84627ca583334c7fa1f8dbf84112f60c/src/trainermoney.c) - trainer base prize money table
+
+Special coverage is given to...
+- [Animating Sprites](#animating-sprites)
 
 Now we cover the files that aren't self-explanatory beyond their blurbs above.
 
-### `bytereplacement`
-`bytereplacement` has a series of bytes that are written at addresses in overlays.  For an overview of what this does, check out the [Code Injection Guide on the DS Pokémon Hacking Wiki](https://ds-pokemon-hacking.github.io/docs/generation-iv/guides/hgss-code_injection/#bytereplacement).
-
-For adding a trainer class, you just need to add 1 (in hexadecimal) for the tables that you want to expand, between `MainMusicComboTable`, `TrainerClassToMusicCombo`, `PokemonBattleMusic`, and `sTrainerEncounterMusicParam`.  What these tables exactly do is covered later.
-
 ### `data/graphics/trainer_gfx`
-Each trainer class has its own set of images and JSON files.  There is...
+In this folder, each trainer class has its own set of images and JSON files.  There is...
 - ###.png
 - ###_anim.json
 - ###_cell.json
@@ -39,19 +37,19 @@ Each trainer class has its own set of images and JSON files.  There is...
 
 First, we start with ###_enc.png.
 
-\###_enc.png is the first 2 frames of your sprite.  It should be a 4bpp 160x80 image (may be 8bpp, i.e. the direct output of Aseprite's indexed sprite when you save it).  It pairs with a .key file that can be copied from any other sprite.
+\###_enc.png is the first 2 frames of your sprite (with an empty second half if your sprite is not animated).  It should be a 4bpp 160x80 image (may be 8bpp, i.e. the direct output of Aseprite's indexed sprite when you save it).  It pairs with a .key file that can be copied from any other sprite.
 
 For an example:
 
-![Sprite of Brendan by hyo-oppa!  See https://www.deviantart.com/hyo-oppa/art/WIP-Emerald-Brendan-DPPt-HGSS-Gen-4-Sprite-Sheet-864378236 ](https://github.com/BluRosie/hg-engine/blob/70c6ea4f8019ed8cbfe3e1fca7c10d88b1a91249/data/graphics/trainer_gfx/129_enc.png?raw=true)
+![Sprite of Brendan by hyo-oppa!  See https://www.deviantart.com/hyo-oppa/art/WIP-Emerald-Brendan-DPPt-HGSS-Gen-4-Sprite-Sheet-864378236 ](https://github.com/BluRosie/hg-engine/blob/3e2263fc84627ca583334c7fa1f8dbf84112f60c/data/graphics/trainer_gfx/129_enc.png?raw=true)
 
-\###.png is a garbled version of all of the frames of your sprite.  It is garbled such that the NCER can pull directly from consecutive tiles, or 8x8 squares, for each of its individual OAM's.
+\###.png is a garbled version of all of the frames of your sprite, here dumped as 80 pixels in width and `80*frames` pixels in height, 80 pixels per frame.  It is garbled such that the NCER can pull directly from consecutive tiles, or 8x8 squares, for each of its individual OAM's.
 
 For an example:
 
-![Sprite of Brendan by hyo-oppa!  See https://www.deviantart.com/hyo-oppa/art/WIP-Emerald-Brendan-DPPt-HGSS-Gen-4-Sprite-Sheet-864378236 ](https://github.com/BluRosie/hg-engine/blob/70c6ea4f8019ed8cbfe3e1fca7c10d88b1a91249/data/graphics/trainer_gfx/129.png?raw=true)
+![Sprite of Brendan by hyo-oppa!  See https://www.deviantart.com/hyo-oppa/art/WIP-Emerald-Brendan-DPPt-HGSS-Gen-4-Sprite-Sheet-864378236 ](https://github.com/BluRosie/hg-engine/blob/3e2263fc84627ca583334c7fa1f8dbf84112f60c/data/graphics/trainer_gfx/129.png?raw=true)
 
-A somewhat better way to visualize this would be to dump the image with width 64, although this cuts a little bit of the last bit of the image off as 100 is not divisible by 8:
+A somewhat better way to visualize this would be to dump the image with width 64, although this adds 4 rows to the bottom of the image because 100 is not divisible by 8:
 
 ![](https://raw.githubusercontent.com/BluRosie/hg-engine/70c6ea4f8019ed8cbfe3e1fca7c10d88b1a91249/data/graphics/trainer_gfx/128.png)
 
@@ -176,7 +174,7 @@ struct TrainerMoney PrizeMoney[] = // 0x34C04 in Overlay 12; 2 bytes for trainer
 ...
     { .class = TRAINERCLASS_PKMN_TRAINER_DAWN_PT, .multiplier = 0 },
     { .class = TRAINERCLASS_BIRD_KEEPER, .multiplier = 8 },
-    { .class = TRAINERCLASS_NEW_CLASS_TEST, .multiplier = 50 },
+    { .class = TRAINERCLASS_NEW_CLASS_TEST, .multiplier = 50 }, // new entry
 };
 ```
 
@@ -188,3 +186,44 @@ Then we increase the amount of elements that the game expects for `PrizeMoney` i
 0012 0223FBDC 82
 ```
 
+### `bytereplacement`
+As previously alluded to, `bytereplacement` has a series of bytes that are written at addresses in overlays.  For an overview of what this does, check out the [Code Injection Guide on the DS Pokémon Hacking Wiki](https://ds-pokemon-hacking.github.io/docs/generation-iv/guides/hgss-code_injection/#bytereplacement).
+
+For adding a trainer class, you just need to add 1 (in hexadecimal) for the tables that you want to expand, between `MainMusicComboTable`, `TrainerClassToMusicCombo`, `PokemonBattleMusic`, and `sTrainerEncounterMusicParam`.  You only need to expand the ones that you were looking to expand earlier.
+
+### Animating Sprites
+Animated sprites are handled entirely by the NCER and NANR pulling from the sprite and toggling OAM's on and off.
+
+Arcade Star Dahlia, the Frontier Brain of the Battle Arcade, has quite the battle sprite animation.
+
+![Thanks Bulbapedia!](https://archives.bulbagarden.net/media/upload/3/36/Spr_Pt_Dahlia.png)
+
+The `_enc.png` sprite is easy, just the first 2 frames on a 160x80 canvas:
+
+![](https://raw.githubusercontent.com/BluRosie/hg-engine/fc6842f3c6c749cbbcd88ce456817e2dcfb36000/data/graphics/trainer_gfx/101_enc.png)
+
+The raw image for this looks like this (first the raw image, then one dumped to width 64):
+
+<details>
+<summary>Click to drop down!</summary>
+<br>
+
+![](https://raw.githubusercontent.com/BluRosie/hg-engine/fc6842f3c6c749cbbcd88ce456817e2dcfb36000/data/graphics/trainer_gfx/101.png) ![](https://raw.githubusercontent.com/BluRosie/hg-engine/3e2263fc84627ca583334c7fa1f8dbf84112f60c/data/graphics/trainer_gfx/101.png)
+</details>
+
+Dahlia is trainer class 101.  With 5 raw files per trainer class, we look to files 505 through 509 in Tinke.
+
+Viewing 506, then 505, and then 507 will give us the NCER view in Tinke.  We are able to then edit the individual frames that can be pulled from for the NANR animation file.  All of the placement and such is defined in the NCER--so those frames that just shift are entirely duplicated OAM entries that differ in their x- and y-coordinates.
+
+Here are the frames that only differ in shifting, viewed through the OAM editor in Tinke:
+
+<details>
+<summary>Click to drop down!</summary>
+<br>
+
+![](resources/Adding-New-Trainer-Classes/dahlia-0.png) ![](resources/Adding-New-Trainer-Classes/dahlia-1.png) ![](resources/Adding-New-Trainer-Classes/dahlia-2.png)
+</details>
+
+The NANR then sequences the frames, adding them in order and specifying the delays between each frames.  This may actually be best edited using the JSON, as Tinke's editor is more of a viewer that doesn't have an implementation for editing.
+
+\[insert NANR part here]
