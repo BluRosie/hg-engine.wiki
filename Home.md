@@ -92,11 +92,11 @@ You are free to use this for your own hacks as you please with slight restrictio
 
 The only restriction that I have is similar to the CFRU's only restriction:
 
-ROM Hacking is a hobby.  Without my express permission, please do not use this repository or the code within it as part of a project that results in any sort of financial gain that isn't *completely avoidable* by the people that want to play the game in its most recent form.
+ROM Hacking is a hobby.  Without my express permission, please do not use this repository or the code within it as part of a project that results in any sort of financial gain.
 
-That is to say, if you want to have Ko-Fi donations for your work or whatever, then feel free to do so.  However, *a reward for donation can not be a version of the game that is not publicly accessible without the donation having occurred*.  I think it is reasonable to ask for truly optional donations that are for your work and not the code from this repository.  A publicly accessible patch should be available for the ROM Hack in question that does not require the donation to unlock anything.
+That is to say, if you want to have Ko-Fi donations for your work, then feel free to do so.  Just don't put a hack in that uses hg-engine as advertisement for your Ko-Fi.  I have personally poured thousands of dollars into sprite commissions for this project, and I would strongly prefer that every appearance of the resource remains free without directly bolstering anyone's financial gain.
 
-This includes optional donations, streamer-tailored hacks, whatever.  There is a drastic increase lately in streamers essentially paying modding figures to make mods for content and it has debilitated XY, Breath of the Wild, BDSP, and Super Mario Odyssey to be limited to a small team of workers that would rather be exclusive with their findings to ensure that they have a continuous stream of revenue from streamers looking to make content.
+This includes optional donations alongside the hack, things locked behind paywalls, whatever.  There is a drastic increase lately in streamers essentially paying modding figures to make mods for content and it has debilitated XY, Breath of the Wild, BDSP, and Super Mario Odyssey to be limited to a small team of workers that would rather be exclusive with their findings to ensure that they have a continuous stream of revenue from streamers looking to make content.
 </details>
 
 <details>
