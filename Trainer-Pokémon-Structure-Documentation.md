@@ -1,5 +1,49 @@
 ## Trainer Pokémon Structure Documentation
 
+Table of Contents:
+
+- [Modified Trainer Data Fields Documentation](#modified-trainer-data-fields-documentation)
+- [New Trainer Pokémon Structure Documentation](#new-trainer-pokémon-structure-documentation)
+- [Trainer Text Table](#trainer-text-table)
+
+### Modified Trainer Data Fields Documentation
+The trainer data is used to define the structure of the Trainer Pokémon Structure for parsing.
+
+It also fills out the relevant battle information for the trainer.
+
+The vanilla structure:
+```c
+struct
+{
+    u8 data_type;
+    u8 trainer_class;
+    u8 unused_x2;
+    u8 party_size;
+    u16 items[4]; // up to 4 items
+    u8 ai_flags;
+    u8 battle_type;
+}
+```
+hg-engine adds a way to randomize the order of the party every time you face the trainer in addition to a way to set up a double battle without having to define a partner NPC.
+
+`data_type` defines how the party structure is to be parsed.  See [New Trainer Pokémon Structure Documentation](#new-trainer-pokémon-structure-documentation) below for details.
+
+The `trainer_class` field corresponds to the trainer class of the trainer.  This determines the sprite of the trainer and a number of other things, like trainer gender and winnings from the battle.
+
+`unused_x2` appears to be an unused field.  Will later be dedicated to trainer class expansion down the line.
+
+`party_size` determines how many Pokémon are to be read from the corresponding trainer party file.
+
+`items` defines the items that the trainer can use throughout the battle.  Think Cynthia's Full Restores.
+
+`ai_flags` determines how "smart" the AI is.  These are `F_*` constants.  Eventually I'll link an AI document here.
+
+`battle_type` determines whether or not the trainer is a double battle.
+- `SINGLE_BATTLE` for single battles.
+- `DOUBLE_BATTLE` for double battles that require a partner NPC in the overworld.  This will also swap over the text entries in the [Trainer Text Table](#trainer-text-table).
+- `NO_PARTNER_DOUBLE_BATTLE` defines a double battle trainer that does not need to have a partner NPC in the overworld.  Note that it does not swap over the text entries in the overworld, but the battle entries need to use `TEXT_DOUBLE_DEFEATED_IN_BATTLE_1` to show in battle messages.
+
+### New Trainer Pokémon Structure Documentation
 Trainers have both a data entry that specifies details about the trainer itself and a file that details the party that they have.  This page will detail the structure of the file that the party takes.
 
 Trainers also have a table that defines the text printed at various points in interacting with them, from the overworld to during battles.  This is covered at the end.

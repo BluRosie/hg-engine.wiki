@@ -74,7 +74,7 @@ Read the [README from the repository](https://github.com/BluRosie/hg-engine/blob
 <summary>I encountered a glitch!  How can it be fixed?</summary>
 <br>
 
-Please create an issue on the [Github Issues page](https://github.com/BluRosie/hg-engine/issues/).  This should detail reproduction steps and, if you're the best bug reporter ever, include a save file or a save state so that we can easily reproduce it.
+Please create an issue on the [Github Issues page](https://github.com/BluRosie/hg-engine/issues/).  This should detail reproduction steps and, if you're the best bug reporter ever, include a save file so that we can easily reproduce it.
 </details>
 
 <details>
