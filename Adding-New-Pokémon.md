@@ -205,14 +205,15 @@ This is the final sprite that serves as both `data/graphics/celestina/male/back.
 
 A similar process is followed for Saisann Slugma.  Those files are in `data/graphics/slugma_saisann`, and the files are here:
 
-TODO ADD SLUGMA SPRITE ONCE COMMIT GOES THROUGH
+![](resources/Adding-New-Pokemon/SaisannSlugma_Front.png) ![](resources/Adding-New-Pokemon/SaisannSlugma_Back.png)
 
-![]()
+###### Sprite Data
 
-![]()
 
 ###### Overworlds
-Overworlds for followers are mixed in with all of the NPC overworlds in the same NARC.  This makes them rather 
+Overworlds for followers are mixed in with all of the NPC overworlds in the same NARC.  This makes them rather tedious to expand.
+
+
 
 #### Data
 Now we run through the list of places where data needs to be defined.
