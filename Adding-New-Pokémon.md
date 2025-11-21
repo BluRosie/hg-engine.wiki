@@ -16,7 +16,7 @@ This is a long process if you are new to it.  I recommend reading the whole thin
 To start, we must define the species.  For the new species, I am going to be using the fakemon Celestina.
 This is a creation by [StarWolff-Nyota from Temporal Chains (see DA page)](https://www.deviantart.com/starwolff-nyota/art/Temporal-Chains-Archive-1035340607#comments) and edited by [Yosa in their fakemon pack](https://discord.com/channels/446824489045721090/848319596226412635/1389197909173469214).
 
-For the new form, we are adding a regional form from the Unnamed heartGold Hack region Saisann, Slugma.  Saisann Slugma was created by Nilo1011.
+For the new form, we are adding a regional form that is used in the Unnamed heartGold Hack region Saisann, Slugma.  Saisann Slugma was created by Nilo1011 and repurposed for UGH's development.
 
 The first thing to do will be to add the new species definition in [`include/constants/species.h`](https://github.com/BluRosie/hg-engine/blob/main/include/constants/species.h) and [`asm/include/species.inc`](https://github.com/BluRosie/hg-engine/blob/main/asm/include/species.inc)
 
@@ -208,12 +208,69 @@ A similar process is followed for Saisann Slugma.  Those files are in `data/grap
 ![](resources/Adding-New-Pokemon/SaisannSlugma_Front.png) ![](resources/Adding-New-Pokemon/SaisannSlugma_Back.png)
 
 ###### Sprite Data
+For data that relates to the sprites.
 
+###### Icon Editing
+For the icon of the fakemons, they are located in the base sprite folder.  These must be indexed similarly to the sprites,
+but with one big difference:  The palette is forced to choose from 1 of 3 at the moment.
+
+These are the three palette files:
+
+![](resources/Editing-Pokemon-Data/pal0.pal)
+
+![](resources/Editing-Pokemon-Data/pal1.pal)
+
+![](resources/Editing-Pokemon-Data/pal2.pal)
+
+The palette should be imported in Irfanview with the import nearest color option checked.  This allows for you to judge which palette should be used.  Remember whether you selected palette 0, palette 1, or palette 2--put the indexed PNG into the `data/graphics/celestina` folder.
+
+On initially opening the file, the color that is intended to be transparent might not be the best for use with what we need.
+
+![](resources/Adding-New-Pokemon/index_icon_1.png)
+
+All of the palettes above have the same transparent color for convenience of editing.  See this Unown sprite for what I mean:
+
+![](https://github.com/BluRosie/hg-engine/blob/main/data/graphics/sprites/511/icon.png?raw=true)
+
+For this, we need to decrease our number of colors to 16 and set that bright green to the transparent color.
+
+![](resources/Adding-New-Pokemon/index_icon_2.png)
+
+The color has RGB 96, 152, 128 as can be verified by any software that lets you see component values.
+
+![](resources/Adding-New-Pokemon/index_icon_3.png)
+
+So we go one by one and import each palette, checking the results.  In order of 0-2:
+
+![](resources/Adding-New-Pokemon/index_icon_4_pal0.png)
+![](resources/Adding-New-Pokemon/index_icon_4_pal1.png)
+![](resources/Adding-New-Pokemon/index_icon_4_pal2.png)
+
+Looks like for our purposes, palette 2 will have to do.  We save that as Celestina's icon in `data/graphics/sprites/celestina/icon.png`.
+
+Same thing for Saisann Slugma.  Its icon is best indexed to palette 0.  To tell the game our preferred icon palette slots, we use `armips/data/iconpalettetable.s`.  Adding entries for both Celestina and Saisann Slugma:
+
+```
+...
+/* SPECIES_TERAPAGOS       */ .byte  0x0
+/* SPECIES_PECHARUNT       */ .byte  0x0
+
+/* SPECIES_CELESTINA       */ .byte  0x2
+
+/* SPECIES_MEGA_VENUSAUR   */ .byte  0x1
+/* SPECIES_MEGA_CHARIZARD_X*/ .byte  0x0
+...
+/* SPECIES_URSALUNA_BLOODMOON          */ .byte  0x2
+/* SPECIES_TERAPAGOS_TERASTAL          */ .byte  0x0
+/* SPECIES_TERAPAGOS_STELLAR           */ .byte  0x0
+
+/* SPECIES_SLUGMA_SAISANN              */ .byte  0x0
+
+.endarea
+```
 
 ###### Overworlds
-Overworlds for followers are mixed in with all of the NPC overworlds in the same NARC.  This makes them rather tedious to expand.
-
-
+Overworlds for followers are mixed in with all of the NPC overworlds in the same NARC.  This makes them rather tedious to expand, especially when there is a form involved.  We will cover both here.
 
 #### Data
 Now we run through the list of places where data needs to be defined.
