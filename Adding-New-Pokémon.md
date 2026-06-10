@@ -34,19 +34,6 @@ In [`include/constants/species.h`](https://github.com/BluRosie/hg-engine/blob/ma
 #define NUM_OF_FAKEMONS 1
 ```
 
-In [`asm/include/species.inc`](https://github.com/BluRosie/hg-engine/blob/main/asm/include/species.inc)...
-
-```arm
-.equ MAX_CANONICAL_MON_NUM, (SPECIES_PECHARUNT)
-
-// define your fakemons below like this
-//.equ SPECIES_FAKEMON_NAME1, (MAX_CANONICAL_MON_NUM + 1)
-
-.equ SPECIES_CELESTINA, (MAX_CANONICAL_MON_NUM + 1)
-
-.equ NUM_OF_FAKEMONS, 1
-```
-
 Here, Celestina is defined and the `NUM_OF_FAKEMONS` define is increased from 0 to 1.
 Further fakemon should be defined using `+ 2`, `+ 3`, etc., adjusting the `NUM_OF_FAKEMONS` as needed.
 
@@ -63,15 +50,6 @@ In [`include/constants/species.h`](https://github.com/BluRosie/hg-engine/blob/ma
 ```
 Here, the definition of `MAX_SPECIES_INCLUDING_FORMS` has to be edited accordingly to be the last mon that was introduced.
 
-In [`asm/include/species.inc`](https://github.com/BluRosie/hg-engine/blob/main/asm/include/species.inc)......
-```arm
-// define your fakemons below like this
-//.equ SPECIES_FAKEMON_FORM1, (MAX_CANONICAL_SPECIES_INCLUDING_FORMS + 1)
-
-.equ SPECIES_SLUGMA_SAISANN, (MAX_CANONICAL_SPECIES_INCLUDING_FORMS + 1)
-
-.equ NUM_OF_FAKEMON_FORMS, (1)
-```
 That defines the new species and new form.
 
 #### Graphics
@@ -95,6 +73,10 @@ The structure of each species' folder is as follows:
     - back.png
     - back.png.key
   - icon.png
+  - overworld.json
+  - overworld.png
+  - overworld-tsure_poke0.pal
+  - overworld-tsure_poke1.pal
 
 If you are running WSL on Windows and your hg-engine folder is on your Linux drive, you are likely to get `:Zone.Identifier` files.  Delete these whenever you see them, as [they can mess with builds](https://discord.com/channels/446824489045721090/810895757309771796/1428725269379940432).
 
@@ -208,7 +190,8 @@ A similar process is followed for Saisann Slugma.  Those files are in `data/grap
 ![](resources/Adding-New-Pokemon/SaisannSlugma_Front.png) ![](resources/Adding-New-Pokemon/SaisannSlugma_Back.png)
 
 ###### Sprite Data
-For data that relates to the sprites.
+- data/HeightTable.c
+- data/SpriteOffsets.c
 
 ###### Icon Editing
 For the icon of the fakemons, they are located in the base sprite folder.  These must be indexed similarly to the sprites,
@@ -248,39 +231,44 @@ So we go one by one and import each palette, checking the results.  In order of 
 
 Looks like for our purposes, palette 2 will have to do.  We save that as Celestina's icon in `data/graphics/sprites/celestina/icon.png`.
 
-Same thing for Saisann Slugma.  Its icon is best indexed to palette 0.  To tell the game our preferred icon palette slots, we use `armips/data/iconpalettetable.s`.  Adding entries for both Celestina and Saisann Slugma:
+Same thing for Saisann Slugma.  Its icon is best indexed to palette 0.  To tell the game our preferred icon palette slots, we use `data/IconPaletteTable.c`.  Adding entries for both Celestina and Saisann Slugma:
 
 ```
 ...
-/* SPECIES_TERAPAGOS       */ .byte  0x0
-/* SPECIES_PECHARUNT       */ .byte  0x0
+    [SPECIES_TERAPAGOS]        = 0,
+    [SPECIES_PECHARUNT]        = 0,
+	
+	[SPECIES_CELESTINA]        = 2,
 
-/* SPECIES_CELESTINA       */ .byte  0x2
-
-/* SPECIES_MEGA_VENUSAUR   */ .byte  0x1
-/* SPECIES_MEGA_CHARIZARD_X*/ .byte  0x0
+    [SPECIES_MEGA_VENUSAUR]                      = 1,
+    [SPECIES_MEGA_CHARIZARD_X]                   = 0,
 ...
-/* SPECIES_URSALUNA_BLOODMOON          */ .byte  0x2
-/* SPECIES_TERAPAGOS_TERASTAL          */ .byte  0x0
-/* SPECIES_TERAPAGOS_STELLAR           */ .byte  0x0
+    [SPECIES_MEGA_TATSUGIRI_DROOPY]              = 0,
+    [SPECIES_MEGA_TATSUGIRI_STRETCHY]            = 0,
+    [SPECIES_MEGA_BAXCALIBUR]                    = 0,
+	
+	[SPECIES_SLUGMA_SAISANN]                     = 0,
 
-/* SPECIES_SLUGMA_SAISANN              */ .byte  0x0
-
-.endarea
+};
 ```
 
 ###### Overworlds
-Overworlds for followers are mixed in with all of the NPC overworlds in the same NARC.  This makes them rather tedious to expand, especially when there is a form involved.  We will cover both here.
+Overworlds for followers are mixed in with all of the NPC overworlds in the same NARC.  We have offloaded them to their species' folders to make them easier to edit.
+
+- [ ] src/field/overworld_table.c
 
 #### Data
 Now we run through the list of places where data needs to be defined.
 
-In order of how they appear in the dropdown, data will have to be defined in each of these files.  If it is not in this list, it may be ignored (or is addressed in the [Graphics](#graphics) section).
+###### `data/PokedexSort.c`
+This file needs to have the new species added to it so that the species shows in the PokéDex.  Use the same format as every other species in there.
 
-###### `armips/data/pokedex/sortlists/national.s`
-- This file needs to have the new species added to it so that the species shows in the PokéDex.  Use the same format as every other species in there.
-- Similarly, if you want a species to appear in the regional dex, add it to armips/data/pokedex/sortlists/regional.s
-- Do NOT add forms to these!  This is for the base species only.  Forms will eventually be addable to the dex.
+The bare minimum lists to add to are `sPokedexSort_NationalNum` (and `sPokedexSort_RegionalNum` if desired).
+
+Do NOT add forms to these!  This is for the base species only.  Forms will eventually be addable to the dex.
+
+###### `data/RegionalDex.c`
+If you want the new species added to your regional dex, add it to the list here.  If inserting in the middle, will have to shift every value, yes.
 
 ###### `armips/data/pokedex/areadata.s`
 
